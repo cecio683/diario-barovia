@@ -98,3 +98,5 @@ dialog.foglietto{overflow:visible}
 .ascolta button:hover,.ascolta button:focus-visible{border-color:var(--candle)}
 .in-lettura{background:rgba(217,167,90,.08);box-shadow:-.6rem 0 0 rgba(217,167,90,.08),.6rem 0 0 rgba(217,167,90,.08);transition:background .4s}
 .ascolta select{font-family:var(--f-display);font-size:.85rem;color:var(--candle);background:var(--night);border:1px solid var(--rule);padding:.2rem .3rem;cursor:pointer}
+.ascolta{flex-wrap:wrap;align-items:center}
+.ascolta-pos{font-family:var(--f-ital);font-style:italic;color:var(--ash);font-size:.85rem;min-width:3.5em}
