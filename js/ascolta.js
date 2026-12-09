@@ -31,9 +31,21 @@
   box.className = 'ascolta';
   box.innerHTML =
     '<button type="button" class="ascolta-play" aria-label="Ascolta la puntata">▶ Ascolta</button>' +
-    '<button type="button" class="ascolta-stop" aria-label="Ferma la lettura" hidden>■</button>';
+    '<button type="button" class="ascolta-stop" aria-label="Ferma la lettura" hidden>■</button>' +
+    '<select class="ascolta-vel" aria-label="Velocità di lettura">' +
+    [0.75, 0.9, 1, 1.15, 1.3, 1.5, 1.75].map(function (v) { return '<option value="' + v + '">' + String(v).replace('.', ',') + '×</option>'; }).join('') +
+    '</select>';
   bar.appendChild(box);
   var bPlay = box.querySelector('.ascolta-play'), bStop = box.querySelector('.ascolta-stop');
+  var sVel = box.querySelector('.ascolta-vel'), vel = 1;
+  try { vel = parseFloat(localStorage.getItem('diario-velocita')) || 1; } catch (e) {}
+  sVel.value = String(vel);
+  if (sVel.selectedIndex < 0) { vel = 1; sVel.value = '1'; }
+  sVel.addEventListener('change', function () {
+    vel = parseFloat(sVel.value) || 1;
+    try { localStorage.setItem('diario-velocita', String(vel)); } catch (e) {}
+    if (stato === 'parla') { giro++; synth.cancel(); leggi(idx); }
+  });
 
   function evidenzia(i) {
     blocks.forEach(function (b) { b.el.classList.remove('in-lettura'); });
@@ -55,7 +67,7 @@
     var mio = ++giro;
     var u = new SpeechSynthesisUtterance(blocks[i].testo);
     u.lang = 'it-IT'; if (voce) u.voice = voce;
-    u.rate = 0.95;
+    u.rate = vel;
     u.onend = function () { if (mio === giro && stato === 'parla') leggi(i + 1); };
     u.onerror = function (e) { if (mio === giro && stato === 'parla' && e.error !== 'interrupted' && e.error !== 'canceled') leggi(i + 1); };
     synth.speak(u);
