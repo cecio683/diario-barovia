@@ -100,3 +100,29 @@ dialog.foglietto{overflow:visible}
 .ascolta select{font-family:var(--f-display);font-size:.85rem;color:var(--candle);background:var(--night);border:1px solid var(--rule);padding:.2rem .3rem;cursor:pointer}
 .ascolta{flex-wrap:wrap;align-items:center}
 .ascolta-pos{font-family:var(--f-ital);font-style:italic;color:var(--ash);font-size:.85rem;min-width:3.5em}
+/* compendio: personaggi e quest */
+.comp-head{margin:2rem 0 1rem;text-align:center}
+.comp-head h1{font-family:var(--f-frak);font-weight:400;font-size:2.4rem;margin:0;color:var(--ink)}
+.comp-head .sub{color:var(--ash);font-family:var(--f-ital);font-style:italic;margin:.3rem 0 0}
+section.comp{margin-top:2.4rem}
+.schede{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:.9rem}
+.scheda,ul.quest li{background:var(--vellum);border:1px solid var(--rule);padding:.9rem 1rem}
+.scheda h3,ul.quest h3{font-family:var(--f-ital);font-weight:400;font-size:1.2rem;margin:0;color:var(--ink)}
+.scheda .ruolo,ul.quest .da{display:block;color:var(--ash);font-size:.85rem;margin:.15rem 0 .5rem}
+.scheda .stato{font-family:var(--f-display);letter-spacing:.08em}
+.scheda.morto .stato{color:var(--blood)}
+.scheda.non-morto .stato{color:var(--blood);font-style:italic}
+.scheda.vivo .stato{color:var(--candle)}
+.scheda.morto{opacity:.8}
+.scheda p,ul.quest p{margin:0 0 .5rem;font-size:.95rem;line-height:1.5}
+.rif{font-size:.8rem;color:var(--ash);font-family:var(--f-display);letter-spacing:.08em}
+.rif a{margin-left:.25rem}
+ul.quest{list-style:none;padding:0;margin:0;display:grid;gap:.8rem}
+ul.quest .da::before{content:"da "}
+section.comp.chiuse li{opacity:.65}
+section.comp.chiuse h3{text-decoration:line-through;text-decoration-color:var(--blood)}
+nav.compendio{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-top:2rem}
+nav.compendio a{display:grid;gap:.15rem;text-decoration:none;color:var(--ink);padding:1rem 1.1rem;background:var(--vellum);border:1px solid var(--rule)}
+nav.compendio a:hover{border-color:var(--candle)}
+nav.compendio b{font-family:var(--f-ital);font-weight:400;font-size:1.15rem}
+nav.compendio span{color:var(--ash);font-size:.85rem}
