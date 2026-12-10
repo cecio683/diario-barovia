@@ -1,0 +1,48 @@
+name: Audio delle puntate
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "puntata-*.html"
+      - "scripts/genera_audio.py"
+      - ".github/workflows/audio.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: audio
+  cancel-in-progress: false
+
+jobs:
+  audio:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Strumenti
+        run: |
+          pip install edge-tts beautifulsoup4
+          which ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+
+      - name: Genera l'audio delle puntate cambiate
+        run: python scripts/genera_audio.py
+
+      - name: Pubblica
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add audio
+          if git diff --cached --quiet; then echo "Nessun audio nuovo"; exit 0; fi
+          git -c user.name="cecio683" -c user.email="cecio683@users.noreply.github.com" \
+            commit -m "Audio delle puntate aggiornato"
+          for i in 1 2 3; do git pull --rebase -q origin main && git push origin HEAD:main && break; sleep 5; done
+          # i push fatti dalla Action non sempre fanno ripartire GitHub Pages: lo chiediamo esplicitamente
+          gh api -X POST "repos/${GITHUB_REPOSITORY}/pages/builds" >/dev/null || true
